@@ -1,0 +1,8 @@
+
+# .NET build
+bin/
+obj/
+
+# VS / VS Code
+.vs/
+.vscode/
