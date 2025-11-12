@@ -5,7 +5,7 @@ namespace Mini_Battle;
 public class Enemy : Character
 {
     private bool isRageModeActivated = false;
-    public Enemy(string name) : base(name)
+    public Enemy(string name) : base(name, maxHp: 80)
     {
 
 

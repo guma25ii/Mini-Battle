@@ -4,7 +4,7 @@ namespace Mini_Battle;
 
 public class Player : Character
 {
-    public Player(string name) : base(name)
+    public Player(string name) : base(name, maxHp: 100)
     {
 
     }
@@ -47,7 +47,7 @@ public class Player : Character
     {
         while(true){
             Console.WriteLine("Choose [a] to attack or [h] to heal");
-            string choice = Console.ReadLine();
+            string choice = (Console.ReadLine() ?? "").Trim().ToLower();
             if (choice == "a") 
             {
                 Attack(target);

@@ -2,7 +2,8 @@
 using Mini_Battle;
 
 Console.WriteLine("Character name?");
-string character = Console.ReadLine();
+string? input = Console.ReadLine();
+string character = string.IsNullOrWhiteSpace(input) ? "Unknown Hero" : input;
 
 Character player = new Player(character);
 Character enemy = new Enemy("Public Enemy Nr 1");
@@ -45,4 +46,3 @@ static void PrintStatus (Character player, Character enemy, bool final = false)
 }
 
 
-//KOlla in protected private public och optimera för bästa resultat!
