@@ -20,23 +20,6 @@ public class Enemy : Character
         }
         target.TakeDamage(damage);
     }
-    override public void Heal() // Tärningen avgör även här hur mycket man ska heala
-
-    {
-        double healAmount = HealPower * Dice.Roll();
-        CurrentHp += healAmount;
-        
-        if(CurrentHp >= MaxHp)
-        {
-            CurrentHp = MaxHp;
-            Console.WriteLine($"{Name} Maximum HP reached");
-        }
-        else
-        {
-            
-            Console.WriteLine($"{Name} Healed for {healAmount:F2} points");
-        }  
-    }
     override public void TakeDamage(double damage) // Ragemode aktiveras här
     {
         CurrentHp -= damage;
@@ -48,15 +31,18 @@ public class Enemy : Character
         }
         if (CurrentHp <= 0)
         {
-            Console.WriteLine($"Great success! {Name} has been defeated");
+            Console.WriteLine("Oh, you actually won? Really? Okay... didn’t see that one coming");
+            Thread.Sleep(800);
+            Console.WriteLine($"{Name} has been defeated by the heroic wannabe.");
+
         }
         else
         {
-            Console.WriteLine($"{Name} was attacked and took {damage:F2} points.");
+            Console.WriteLine($"{Name} was slapped and took {damage:F2} points... mostly emotionally");
 
             if (justActivatedRage)
             {
-                Console.WriteLine($"{Name} activated RAGE MODE, damage increased by 50%!");
+                Console.WriteLine($"That can't be good... {Name} just activated RAGE MODE! Damage increased by 50%!");
             }
         }
     }

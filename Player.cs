@@ -8,39 +8,17 @@ public class Player : Character
     {
 
     }
-    override public void Attack(Character target)
-    {
-        double damage = AttackPower * Dice.Roll();
-        target.TakeDamage(damage);
-    }
-    override public void Heal() 
-
-    {
-        double healAmount = HealPower * Dice.Roll();
-        CurrentHp += healAmount;
-        
-        if(CurrentHp >= MaxHp)
-        {
-            CurrentHp = MaxHp;
-            Console.WriteLine($"{Name} Maximum HP reached");
-        }
-        else
-        {
-            
-            Console.WriteLine($"{Name} Healed for {healAmount:F2} points");
-        }   
-    }
     override public void TakeDamage(double damage)
     {
         CurrentHp -= damage;
         
             if (CurrentHp <= 0)
             {
-                Console.WriteLine($"{Name} has been defeated....Looooooser");
+                Console.WriteLine($"{Name} sleeps with the fishes... or maybe they're crying in a corner... I don't know. Either way, he lost.");
             }
             else
             {
-                Console.WriteLine($"{Name} was attacked and took {damage:F2} points.");
+                Console.WriteLine($"{Name} got smacked and took {damage:F2} points so even their ancestors could feel the devastating pain.");
             }
     }
         override public void TakeTurn(Character target)
@@ -60,7 +38,7 @@ public class Player : Character
             }
             else
             {
-                Console.WriteLine("Wrong choice, press [a] or [h]");
+                Console.WriteLine("Really? Wrong choice, press [a] or [h]...");
 
             }
         }
