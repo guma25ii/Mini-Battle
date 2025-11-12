@@ -37,7 +37,7 @@ public class Enemy : Character
             Console.WriteLine($"{Name} Healed for {healAmount:F2} points");
         }  
     }
-    override public void TakeDamage(double damage) // Ragemode aktiveras här i.
+    override public void TakeDamage(double damage) // Ragemode aktiveras här
     {
         CurrentHp -= damage;
         bool justActivatedRage = false;
