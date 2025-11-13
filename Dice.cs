@@ -3,10 +3,11 @@ using System;
 namespace Mini_Battle;
 
 public static class Dice
+
 {
+    public static readonly Random rnd = new Random();
     public static double Roll()
     {
-        Random rnd = new Random();
         double dice = rnd.Next(1, 7);
         double multiplier;
         switch (dice)
