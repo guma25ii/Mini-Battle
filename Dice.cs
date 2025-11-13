@@ -36,4 +36,8 @@ public static class Dice
         }
         return multiplier;
     }
+    public static bool LuckyShot(int percent)
+    {
+        return  rnd.Next(1, 101) <= percent;
+    }
 }

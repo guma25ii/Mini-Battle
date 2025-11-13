@@ -5,7 +5,7 @@ namespace Mini_Battle;
 public class Enemy : Character
 {
     private bool isRageModeActivated = false;
-    public Enemy(string name) : base(name, maxHp: 80)
+    public Enemy(string name) : base(name, maxHp: 120, currentHp: 90)
     {
 
 
@@ -48,9 +48,8 @@ public class Enemy : Character
     }
     public override void TakeTurn(Character target) // Enemy kommer heala oftare ju lägre HP den har
     {
-        Random rnd = new Random();
         double healChance = (1 - (CurrentHp / MaxHp)) * 100;
-        int turn = rnd.Next(1, 101);
+        int turn = Dice.rnd.Next(1,101);
 
         if (turn <= healChance && CurrentHp < MaxHp)
         {

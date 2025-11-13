@@ -4,9 +4,23 @@ namespace Mini_Battle;
 
 public class Boss : Character // Boss har mer liv, starkare attackpower, och starkare healpower än enemy
 {
-    public Boss(string name) : base(name, maxHp: 150, currentHp: 60, attackPower: 10, healPower: 8)
+    private bool usedMegaHit = false;
+    public Boss(string name) : base(name, maxHp: 150, currentHp: 65, attackPower: 10, healPower: 8)
     {
 
+    }
+    
+    override public void Attack(Character target) // Lagt till en megahit som bossen kan göra med liten chans
+    {
+
+        double damage = AttackPower * Dice.Roll();
+        if (!usedMegaHit && Dice.LuckyShot(5))
+        {
+            usedMegaHit = true;
+            damage *= 3;
+            Console.WriteLine($"{Name} unleashed their super-mega-awesome-hit! {target.Name} was smacked into oblivion!");
+        }
+        target.TakeDamage(damage);
     }
     override public void TakeDamage(double damage) 
     {
@@ -24,9 +38,9 @@ public class Boss : Character // Boss har mer liv, starkare attackpower, och sta
     }
     public override void TakeTurn(Character target) // Boss attackerar oftaste vid lägre HP 
     {
-        Random rnd = new Random();
+        
         double attackChance = (1 - (CurrentHp / MaxHp)) * 100;
-        int turn = rnd.Next(1, 101);
+        int turn = Dice.rnd.Next(1,101);
 
         if (turn <= attackChance || CurrentHp == MaxHp)
         {

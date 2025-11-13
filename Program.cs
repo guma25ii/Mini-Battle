@@ -14,7 +14,8 @@ if(character.ToLower() == "steve")
 Character player = new Player(character);
 
 Character opponent;
-while(true){
+while(true)
+{
     Thread.Sleep(1500);
     Console.WriteLine("Choose your opponent....");
     Thread.Sleep(1000);
@@ -25,7 +26,6 @@ while(true){
     Console.WriteLine("1. Major Pain");
     Console.WriteLine("2. Bossanova");
     string choice = Console.ReadLine() ?? "";
-
 
     if (choice == "1")
     {
@@ -39,7 +39,7 @@ while(true){
     }
     else
     {
-        Console.WriteLine("of course you spelled something wrong...try again...");
+        Console.WriteLine("Of course you spelled something wrong...try again...");
     }
 }
 
@@ -69,7 +69,6 @@ while (player.CurrentHp > 0 && opponent.CurrentHp > 0)
 
 }
 PrintStatus(player, opponent, final: true);
-
 
 
 static void PrintStatus (Character player, Character opponent, bool final = false)

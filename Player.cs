@@ -4,9 +4,14 @@ namespace Mini_Battle;
 
 public class Player : Character
 {
-    public Player(string name) : base(name, maxHp: 100)
+    public Player(string name) : base(name, maxHp: 100, currentHp: 70)
     {
 
+    }
+    override public void Attack(Character target) 
+    {
+        double damage = AttackPower * Dice.Roll();
+        target.TakeDamage(damage);
     }
     override public void TakeDamage(double damage)
     {
@@ -22,8 +27,9 @@ public class Player : Character
             }
     }
         override public void TakeTurn(Character target)
-    {
-        while(true){
+        {
+        while(true)
+        {
             Console.WriteLine("Choose [a] to attack or [h] to heal");
             string choice = (Console.ReadLine() ?? "").Trim().ToLower();
             if (choice == "a") 
@@ -41,7 +47,6 @@ public class Player : Character
                 Console.WriteLine("Really? Wrong choice, press [a] or [h]...");
 
             }
-        }
-         
+        } 
     }
 }
