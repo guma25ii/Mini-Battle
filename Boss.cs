@@ -33,7 +33,7 @@ public class Boss : Character // Boss har mer liv, starkare attackpower, och sta
         }
         else
         {
-            Console.WriteLine($"{Name} was punched and took {damage:F2} points to their ego.");
+            Console.WriteLine(BattleMessages.GetDamageMessage(Name, damage));
         }
     }
     public override void TakeTurn(Character target) // Boss attackerar oftaste vid lägre HP 
