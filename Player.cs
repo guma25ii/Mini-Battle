@@ -23,7 +23,7 @@ public class Player : Character
             }
             else
             {
-                Console.WriteLine($"{Name} got smacked and took {damage:F2} points so even their ancestors could feel the devastating pain.");
+                Console.WriteLine(BattleMessages.GetDamageMessage(Name, damage));
             }
     }
         override public void TakeTurn(Character target)

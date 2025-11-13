@@ -1,5 +1,5 @@
 using System;
-
+using System.Threading;
 namespace Mini_Battle;
 
 public class Enemy : Character
@@ -31,14 +31,14 @@ public class Enemy : Character
         }
         if (CurrentHp <= 0)
         {
-            Console.WriteLine("Oh, you actually won? Really? Okay... didn’t see that one coming");
+            Console.WriteLine("Oh, you actually won? Really? Okay... didn’t see that one coming.");
             Thread.Sleep(800);
             Console.WriteLine($"{Name} has been defeated by the heroic wannabe.");
 
         }
         else
         {
-            Console.WriteLine($"{Name} was slapped and took {damage:F2} points... mostly emotionally");
+            Console.WriteLine(BattleMessages.GetDamageMessage(Name, damage));
 
             if (justActivatedRage)
             {
