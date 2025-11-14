@@ -13,24 +13,24 @@ public class Player : Character
         double damage = AttackPower * Dice.Roll();
         target.TakeDamage(damage);
     }
-    override public void TakeDamage(double damage)
+    override public void TakeDamage(double damage) // Olika meddelanden skrivs ut beroende på om man bara tar skada eller dör
     {
         CurrentHp -= damage;
         
             if (CurrentHp <= 0)
             {
-                Console.WriteLine($"{Name} sleeps with the fishes... or maybe they're crying in a corner... I don't know. Either way, he lost.");
+                Console.WriteLine(BattleMessages.GetDeathMessage(Name));
             }
             else
             {
                 Console.WriteLine(BattleMessages.GetDamageMessage(Name, damage));
             }
     }
-        override public void TakeTurn(Character target)
+        override public void TakeTurn(Character target) // Spelaren får välja attack eller heal alternativ
         {
         while(true)
         {
-            Console.WriteLine("Choose [a] to attack or [h] to heal");
+            Console.WriteLine(BattleMessages.PlayerChoice());
             string choice = (Console.ReadLine() ?? "").Trim().ToLower();
             if (choice == "a") 
             {
@@ -44,7 +44,7 @@ public class Player : Character
             }
             else
             {
-                Console.WriteLine("Really? Wrong choice, press [a] or [h]...");
+                Console.WriteLine(BattleMessages.PlayerWrongChoice());
 
             }
         } 

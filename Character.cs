@@ -28,11 +28,11 @@ abstract public class Character
         if(CurrentHp >= MaxHp)
         {
             CurrentHp = MaxHp;
-            Console.WriteLine($"{Name}: Maximum HP reached, cheater!");
+            Console.WriteLine(BattleMessages.MaxHeal(Name));
         }
         else
         {
-            Console.WriteLine($"Ahhh, that feels so good! {Name} healed for {healAmount:F2} points.");
+            Console.WriteLine(BattleMessages.HealSuccess(Name, healAmount));
         }  
     }
     abstract public void TakeDamage(double damage); 
