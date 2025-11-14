@@ -36,7 +36,7 @@ public static class Dice
         }
         return multiplier;
     }
-    public static bool LuckyShot(int percent)
+    public static bool LuckyShot(int percent) // Används till Bossens super mega awesome hit
     {
         return  rnd.Next(1, 101) <= percent;
     }

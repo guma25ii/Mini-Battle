@@ -1,10 +1,13 @@
+using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
+
 namespace Mini_Battle;
 
-public static class BattleMessages
+public static class BattleMessages // Meddelanden som skrivs ut beroende på vad som sker t ex man tar skada eller dör.
 {
     public static string GetDamageMessage(string name, double damage)
     {
-        string[] messages = {
+        string[] damageMessages = {
             $"{name} got smacked and took {damage:F2} points — even their ancestors felt it!",
             $"{name} was hit so hard they briefly reconsidered their life choices. ({damage:F2} damage)",
             $"{name} took {damage:F2} points and somehow still standing. Respect.",
@@ -19,12 +22,52 @@ public static class BattleMessages
             $"{name} - Steve!? are you there, Steve? {damage:F2} Steves not found.",
             $"{name} - Now I'm pissed... or at least a little bit upset {damage:F2} damage taken.",
             $"{name} suffered a papercut of doom {damage:F2} points of painfully devastating, tearing damage!",
-            $"{name} was slapped and took {damage:F2} damage... mostly emotionally",
+            $"{name} was slapped and took {damage:F2} damage... mostly emotionally.",
             $"{name} was punched and took {damage:F2} points to their ego."
 
 
         };
 
-        return messages[Dice.rnd.Next(messages.Length)];
+        return damageMessages[Dice.rnd.Next(damageMessages.Length)];
+    }
+    public static string GetDeathMessage(string name)
+    {
+        string[] deathMessages =
+        {
+         $"{name} sleeps with the fishes... or maybe they're crying in a corner... I don't know. Either way, they lost.",
+         $"{name} now knows what it's like to be un-alived.",
+         $"{name} decided life was overrated and took a permanent nap.",
+         $"{name} cowardly ran away... straight into death.",
+         $"{name} cried 'I want my mommy' and vanished into the horizon.",
+         $"{name} hit 0 HP? Huh... that's what it feels like... and dies.",
+         $"{name} tripped over a branch and died... that's just so sad...",
+         $"{name} ceased to exist. Poof!"
+        };
+        return deathMessages [Dice.rnd.Next(deathMessages.Length)];
+    }
+    public static string GetRageModeMessage(string name)
+    {
+        return $"That can't be good... {name} just activated RAGE MODE! Damage increased by 50%!";
+    }
+    public static string GetSuperMegaAwesomeHit(string name)
+    {
+        
+        return $"{name} unleashed their super-mega-awesome-hit! and sent their opponent into orbit";
+    }
+    public static string PlayerChoice()
+    {
+        return "Choose [a] to attack or [h] to heal";
+    }
+    public static string PlayerWrongChoice()
+    {
+        return "Really? Wrong choice, press [a] or [h]...";
+    }
+    public static string MaxHeal(string name)
+    {
+        return $"{name}: Tried to heal but it is already full. Nice try, cheater!";
+    }
+    public static string HealSuccess(string name, double amount)
+    {
+        return $"{name}: Ahhh, that feels so good! Healed for {amount:F2} points.";
     }
 }

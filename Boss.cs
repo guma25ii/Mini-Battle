@@ -18,7 +18,7 @@ public class Boss : Character // Boss har mer liv, starkare attackpower, och sta
         {
             usedMegaHit = true;
             damage *= 3;
-            Console.WriteLine($"{Name} unleashed their super-mega-awesome-hit! {target.Name} was smacked into oblivion!");
+            Console.WriteLine(BattleMessages.GetSuperMegaAwesomeHit(Name));
         }
         target.TakeDamage(damage);
     }
@@ -28,7 +28,7 @@ public class Boss : Character // Boss har mer liv, starkare attackpower, och sta
 
         if (CurrentHp <= 0)
         {
-            Console.WriteLine($"You actually did it! The Evil Bossman {Name} has been *un-alived* — the world probably owes you lunch or at least a hot dog.");
+            Console.WriteLine(BattleMessages.GetDeathMessage(Name));
 
         }
         else

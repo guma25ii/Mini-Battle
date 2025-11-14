@@ -20,7 +20,7 @@ public class Enemy : Character
         }
         target.TakeDamage(damage);
     }
-    override public void TakeDamage(double damage) // Ragemode aktiveras här
+    override public void TakeDamage(double damage) // Ragemode aktiveras 
     {
         CurrentHp -= damage;
         bool justActivatedRage = false;
@@ -31,9 +31,7 @@ public class Enemy : Character
         }
         if (CurrentHp <= 0)
         {
-            Console.WriteLine("Oh, you actually won? Really? Okay... didn’t see that one coming.");
-            Thread.Sleep(800);
-            Console.WriteLine($"{Name} has been defeated by the heroic wannabe.");
+            Console.WriteLine(BattleMessages.GetDeathMessage(Name));
 
         }
         else
@@ -42,7 +40,8 @@ public class Enemy : Character
 
             if (justActivatedRage)
             {
-                Console.WriteLine($"That can't be good... {Name} just activated RAGE MODE! Damage increased by 50%!");
+                Console.WriteLine(BattleMessages.GetRageModeMessage(Name));
+                
             }
         }
     }
