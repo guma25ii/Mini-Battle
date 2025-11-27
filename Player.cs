@@ -11,7 +11,7 @@ public class Player : Character
     override public void Attack(Character target) 
     {
         double damage = AttackPower * Dice.Roll();
-        target.TakeDamage(damage);
+        target.TakeDamage(damage); 
     }
     override public void TakeDamage(double damage) // Olika meddelanden skrivs ut beroende på om man bara tar skada eller dör
     {
@@ -32,21 +32,23 @@ public class Player : Character
         {
             Console.WriteLine(BattleMessages.PlayerChoice());
             string choice = (Console.ReadLine() ?? "").Trim().ToLower();
-            if (choice == "a") 
+            switch (choice)
             {
-                Attack(target);
-                break;
-            }
-            else if (choice == "h")
-            {
-                Heal();
-                break;
-            }
-            else
-            {
-                Console.WriteLine(BattleMessages.PlayerWrongChoice());
+                case "a":
+                    Attack(target);
+                    break;
+                case "h":
+                    Heal();
+                    break;
+                case "m":
+                    UseManaPotion();
+                    break;
+                default:
+                    Console.WriteLine(BattleMessages.PlayerWrongChoice());
+                    break;
 
             }
+
         } 
     }
 }

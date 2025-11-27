@@ -56,11 +56,11 @@ public static class BattleMessages // Meddelanden som skrivs ut beroende på vad
     }
     public static string PlayerChoice()
     {
-        return "Choose [a] to attack or [h] to heal";
+        return "Choose [a] to attack, [h] to heal, [m] to use ManaPotion";
     }
     public static string PlayerWrongChoice()
     {
-        return "Really? Wrong choice, press [a] or [h]...";
+        return "Gawddamit! Wrong choice, press [a] or [h] or [m]...";
     }
     public static string MaxHeal(string name)
     {
@@ -69,5 +69,13 @@ public static class BattleMessages // Meddelanden som skrivs ut beroende på vad
     public static string HealSuccess(string name, double amount)
     {
         return $"{name}: Ahhh, that feels so good! Healed for {amount:F2} points.";
+    }
+    public static string UsedManaPotion(string name, double manaPotion)
+    {
+        return $"{name} uuhhhh gooddie gooddie! Mana restored by {manaPotion}";
+    }
+    public static string ToMuchMana(string name)
+    {
+        return $"{name} tried to get drunk but ended up just being full on mana!";
     }
 }
