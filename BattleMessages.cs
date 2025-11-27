@@ -56,11 +56,11 @@ public static class BattleMessages // Meddelanden som skrivs ut beroende på vad
     }
     public static string PlayerChoice()
     {
-        return "Choose [a] to attack, [h] to heal, [m] to use ManaPotion";
+        return "Choose [a] to attack, [h] to heal, [m] to use ManaPotion, [e] for elements menu";
     }
     public static string PlayerWrongChoice()
     {
-        return "Gawddamit! Wrong choice, press [a] or [h] or [m]...";
+        return "Gawddamit! Wrong choice, press [a], [h], [m] or [e]...";
     }
     public static string MaxHeal(string name)
     {

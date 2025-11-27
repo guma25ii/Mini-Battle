@@ -1,4 +1,5 @@
 using System;
+using System.Runtime;
 
 namespace Mini_Battle;
 
@@ -26,7 +27,8 @@ public class Player : Character
                 Console.WriteLine(BattleMessages.GetDamageMessage(Name, damage));
             }
     }
-        override public void TakeTurn(Character target) // Spelaren får välja attack eller heal alternativ
+    override public void TakeTurn(Character target) // Spelaren får välja attack eller heal alternativ
+
         {
         while(true)
         {
@@ -43,6 +45,9 @@ public class Player : Character
                 case "m":
                     UseManaPotion();
                     break;
+                case "e":
+                   Console.WriteLine("Element meny inte implementerad än.");
+                    break;
                 default:
                     Console.WriteLine(BattleMessages.PlayerWrongChoice());
                     break;
@@ -51,4 +56,21 @@ public class Player : Character
 
         } 
     }
+
+public void ElementAttack(Character target)
+    {
+        Console.WriteLine("Välj vilket element du vill använda dig av: [F]ire, [I]ce, [E]arth, [W]ind, [L]ightning, [P]oison");
+        string choice = (Console.ReadLine() ?? "").Trim().ToLower();
+        switch (choice)
+        {
+            case "f":
+            double damage = Elements.FireAttack();
+            target.TakeDamage(damage);
+            Console.WriteLine($"Feel the Buuuurn, {Name} damage dealt");
+            
+                break;
+        }
+    }
+
+
 }
