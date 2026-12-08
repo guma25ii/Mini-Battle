@@ -1,23 +1,31 @@
 # Mini-Battle
 
-A small turn-based battle game in the terminal, written in C#.
+Ett turbaserat stridsspel i terminalen, skrivet i C#. Det här är ett av mina första C#-projekt, som jag byggde för att öva på grunderna i språket.
 
-This was one of my first projects in my .NET education. It started as a school
-assignment, and I kept improving it in my spare time because I enjoyed it.
-It's still a work in progress.
+## Om spelet
 
-## Features
+Du möter en motståndare i en strid där ni turas om att agera. Varje runda väljer du ett drag, och striden pågår tills någon av er har slut på hälsa.
 
-- Choose your opponent, each with different attributes
-- Decide each turn whether to attack or heal
-- Turn-based battle until one side wins
+## Vad jag övade på
 
-## What I practiced
+- Klasser och objekt
+- Loopar och villkor för spelflödet
+- Att hantera användarens inmatning i konsolen
+- Slumptal för att variera utfallet
 
-- Object-oriented programming with classes and objects
-- Methods, conditions and loops
-- Handling user input in a console application
+## Tech stack
 
-## How to run
+| Del | Teknik |
+|-----|--------|
+| Språk | C# |
+| Plattform | .NET (konsolapplikation) |
 
-    dotnet run
+## Kom igång
+
+1. Klona repot.
+2. Öppna mappen i terminalen.
+3. Kör `dotnet run`.
+
+## Status
+
+Det här är ett avslutat övningsprojekt som jag inte vidareutvecklar. Det får ligga kvar för att visa var jag började.
